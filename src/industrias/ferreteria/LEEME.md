@@ -30,23 +30,22 @@ npm run probar
 
 Todo se consulta desde `datos.ts`: `productos`, `ventas()`, `ventasConProducto()`, `productoPorId(id)`, `stockDisponible(producto)` y `guardarVenta(...)`.
 
-## Capa 2 · Ideas de tools de lectura
+## Capa 2 · Tool de lectura
 
-Parte de `tools/plantilla_lectura.ts`. Elige una o inventa la tuya.
+`tools/ventas_del_dia.ts` resume las ventas por fecha, con el día de la semana,
+el número de ventas, las piezas vendidas y el ingreso total. Pruébala con:
 
-| Dificultad | Tool | Pregunta que debe poder responder el modelo |
-| --- | --- | --- |
-| Fácil | `ventas_del_dia` | ¿Cuánto se vendió el sábado y en cuántas ventas? |
-| Media | `productos_mas_vendidos` | ¿Qué productos salen más, en piezas y en dinero? |
-| Media | `ingreso_por_categoria` | ¿Qué departamento deja más dinero? |
-| Difícil | `por_agotarse` | ¿Qué se va a acabar pronto si se sigue vendiendo a este ritmo? |
-| Difícil | `ventas_por_dia_semana` | ¿Qué día necesito más personal en mostrador? |
+```
+npm run probar ventas_del_dia fecha=2026/11/21
+```
 
-En estos datos hay patrones escondidos. Una buena tool ayuda a encontrarlos.
+La fecha también puede escribirse como `AAAA-MM-DD`. Si no hay ventas en esa
+fecha, la tool regresa ceros.
 
-## Capa 3 · Tu tool de escritura
+## Capa 3 · Tool de escritura
 
-Completa `tools/registrar_venta.ts`. Es el equivalente a `registrar_pedido` de la cafetería.
+`tools/registrar_venta.ts` registra una venta y valida que haya suficiente stock.
+Es el equivalente a `registrar_pedido` de la cafetería.
 
 ## Capa 4 · Para probar con Claude
 
